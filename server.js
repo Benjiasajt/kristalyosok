@@ -16,7 +16,7 @@ const server = http.createServer((req, res) => {
   res.end(fs.readFileSync(path.join(__dirname, 'index.html')));
 });
 
-const wss = new WebSocketServer({ server, maxPayload: 1024 * 1024 });
+const wss = new WebSocketServer({ server, maxPayload: 256 * 1024 });
 const clients = new Map();            
 let hostId = null, nextId = 1;
 const send = (ws, o) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); };

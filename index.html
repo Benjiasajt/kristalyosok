@@ -92,6 +92,35 @@ html,body{background:#0b1220;color:var(--ink)}
 #top-status{z-index:45}.overlay{background:rgba(2,6,23,.78);backdrop-filter:blur(5px)}
 @media(max-width:640px){.shop-window{max-height:94vh}.shop-head{padding:13px 14px}.shop-title{font-size:20px}.shop-body{padding:12px;gap:10px}.shop-item{min-height:150px;padding:11px 8px}.shop-item .si-icon{width:56px;height:56px;font-size:30px}}
 
+
+/* Responsive layout fixes: prevent HUD and shop panels from colliding */
+@media(max-width:700px){
+  .overlay{align-items:flex-start;padding:10px;overflow-y:auto;}
+  .card-modal{max-width:100%;margin:auto 0;padding:16px;max-height:calc(100dvh - 20px);overflow-y:auto;}
+  #shop-modal{padding:8px;align-items:stretch;overflow-y:auto;}
+  .shop-window{max-height:calc(100dvh - 16px);width:100%;min-height:0;}
+  .shop-head{padding:10px 12px;gap:8px;flex-wrap:wrap;}
+  .shop-title{font-size:18px;}
+  .shop-tabs{padding:8px 10px 4px;gap:5px;}
+  .shop-tab{font-size:12px;padding:6px 9px;}
+  .shop-body{padding:10px;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+  #gem-pill{top:8px;left:auto;right:8px;transform:none;font-size:12px;padding:5px 9px;}
+  #top-status{top:8px;left:8px;right:auto;max-width:calc(100vw - 130px);}
+  #hud-top{top:48px;left:8px;right:8px;transform:none;min-width:0;width:auto;padding:7px 9px;}
+  #leaderboard{top:auto;right:8px;bottom:110px;min-width:130px;max-width:44vw;padding:7px 8px;}
+  #minimap-wrap{left:8px;bottom:8px;gap:4px;}
+  #minimap-canvas{width:112px;height:76px;}
+  #cooldown-panel{right:8px;bottom:8px;min-width:0;width:min(48vw,190px);padding:7px 8px;gap:5px;}
+  #emote-bar{gap:2px;flex-wrap:wrap;max-width:130px;}
+  .emote-btn{width:28px;height:28px;}
+}
+@media(max-width:380px){
+  .shop-body{grid-template-columns:1fr;}
+  #leaderboard{display:none;}
+  #hud-top{top:42px;}
+  #cooldown-panel{width:46vw;font-size:10px;}
+}
+
 </style>
 </head>
 <body>
